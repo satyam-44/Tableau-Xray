@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabX-Ray — Client-Side Tableau Workbook (.twb / .twbx) X-Ray Analyzer</title>
+  <meta
+    name="description"
+    content="Inspect Tableau .twb and .twbx workbooks right in your browser. Audit calculated fields, dependencies, unused fields, worksheets, dashboards, and hex color palettes with zero server uploads."
+  />
+  <meta property="og:title" content="TabX-Ray — Tableau Workbook X-Ray Analyzer" />
+  <meta
+    property="og:description"
+    content="100% client-side XML X-ray for Tableau .twb and .twbx files: calculations, field usage, dashboards, sheets, and hex palettes."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@satya_majhi" />
+  <meta name="twitter:title" content="TabX-Ray — Tableau Workbook X-Ray Analyzer" />
+  <meta
+    name="twitter:description"
+    content="Client-side Tableau workbook XML inspector for calculations, unused fields, worksheets, dashboards, and hex colors."
+  />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --subtle: #94a3b8;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-ink: #ffffff;
+      --accent-soft: #f0fdfa;
+      --accent-border: #99f6e4;
+      --warn-bg: #fffbeb;
+      --warn-ink: #92400e;
+      --warn-border: #fde68a;
+      --danger-bg: #fef2f2;
+      --danger-ink: #991b1b;
+      --danger-border: #fecaca;
+      --ok-bg: #f0fdf4;
+      --ok-ink: #166534;
+      --ok-border: #bbf7d0;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
